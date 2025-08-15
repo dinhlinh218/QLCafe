@@ -1,11 +1,25 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using MyWinFormsApp.Models; // namespace chứa các model entity
 
 namespace MyWinFormsApp.Data
 {
-    // Optional EF Core context (packages are commented in .csproj)
-    public class AppDbContext : DbContext
+    public class CafeDbContext : DbContext
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
-        // public DbSet<Product> Products => Set<Product>();
+        public CafeDbContext(DbContextOptions<CafeDbContext> options) : base(options)
+        {
+        }
+
+        // Các DbSet đại diện cho bảng trong DB
+        public DbSet<SanPham> SanPhams { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderDetail> OrderDetails { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                optionsBuilder.UseSqlServer(@"Server=LAPTOP-9IKO21L6\SQLEXPRESS;Database=QLCafe;Trusted_Connection=True;TrustServerCertificate=True;");
+            }
+        }
     }
 }
